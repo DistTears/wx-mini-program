@@ -1,0 +1,4 @@
+/* pages/11button和image组件/11.wxss */
+image{
+    border: 1px solid red;
+}

@@ -1,0 +1,8 @@
+<!--components/test/test.wxml-->
+<!-- 渲染页面 -->
+<view class="box" style="background-color: rgb({{fullColor}});">
+rgb({{fullColor}})
+</view>
+<button bind:tap="changeR" size="mini" type="default">R</button>
+<button bind:tap="changeG" size="mini" type="primary">G</button>
+<button bind:tap="changeB" size="mini" type="warn">B</button>

@@ -1,0 +1,31 @@
+<!--pages/29案例-本地生活/29.wxml-->
+<!-- 
+    一.案例实现步骤：
+    1.新建项目并梳理项目结构
+    (1).新建一个小程序项目
+    (2).在project.config.json文件中添加一个新的 checkSiteMap属性，并将值设置为false(取消索引)
+    (3).删除index和log初始页面和初始文件
+    (4).新建home主页面，message消息页面，contact联系我们页面
+    2.配置导航栏效果
+    (1).通过app.json文件中的window节点修改其对应属性实现
+    -navigationBarTitleText修改标题文本
+    -navigationBarBackground修改导航栏背景颜色
+    -navigationBarTextStyle修改标题字体颜色
+    3.配置tabBar效果
+    在app.json中创建与window节点同级的tabBar节点，并创建list数组和设置相应的导航项的属性和值即可
+    4.实现轮播图效果
+    (1).创建swiperList数组，创建getSwiperList方法并在页面加载时调用(onLoad函数)
+    (2).在方法内通过通过request发起get网络请求获取轮播图的数据，并保存到swiperList数组中
+    (3).使用swiper和swiper-item标签，配合vx-for循环获取轮播图的数据
+    (4).在wxss和swiper相关属性美化轮播图
+    -indicator-dots 显示小圆点
+    -circular衔接滑动
+    -autoPlay自动滑动
+    5.实现九宫格效果
+    (1).获取数据接口，/categories
+    (2).与获取轮播图数据步骤一致，去获取九宫格数据
+    (3).更多的是css的样式美化，可以看文档
+    6.实现图片布局
+    =================================================================================
+    
+ -->

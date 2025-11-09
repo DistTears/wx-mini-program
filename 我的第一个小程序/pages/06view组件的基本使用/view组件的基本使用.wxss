@@ -1,0 +1,23 @@
+/* pages/view组件的基本使用/view组件的基本使用.wxss */
+/* 设置盒子的样式 */
+.container1 view {
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+    text-align: center;
+}
+/* 为三个盒子分别设置颜色 */
+.container1 view:nth-child(1){
+    background-color: lightgreen;
+}
+.container1 view:nth-child(2){
+    background-color: lightskyblue;
+}
+.container1 view:nth-child(3){
+    background-color: lightpink;
+}
+/* 设置外盒子样式 */
+.container1{
+    display: flex;
+    justify-content: space-around;
+}

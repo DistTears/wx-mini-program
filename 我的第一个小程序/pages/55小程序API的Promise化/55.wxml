@@ -1,0 +1,50 @@
+<!--pages/55小程序API的Promise化/55.wxml-->
+<!-- 
+    一·.基于回调函数的异步API的缺点：
+    1.默认情况下，小程序官方提供的异步API都是基于回调函数实现的，例如，网络请求的API需要按照如下的方式调用：
+    例如：
+    wx.request({
+        method:'',
+        url:'',
+        data:{},
+        success:()=>{},//请求成功的回调函数
+        fail:()=>{},//请求失败的回调函数
+        complete:()=>{}//请求完成的回调函数
+    })
+    2.缺点：
+    容易造成回调地狱的问题，代码的可读性，维护性很差
+    ================================================================================================================
+    二.什么是API Promise化：
+    API Promise化，指的是通过额外的配置，将官方提供的，基于回调函数的异步API，升级改造为基于Promise
+    的异步API，从而提高代码的可读性，维护性，避免回调地狱的问题
+    ================================================================================================================
+    三.实现API Promise化：
+    在小程序中，实现API Promise化主要依赖于miniprogram-api-promise这个第三方的npm包，它的安装和使用如下“
+    1.安装：
+    npm install --save miniprogram-api-promise@1.0.4
+    2.注意：
+    -安装完上述包后不能立马使用该包
+    -需要将根目录下的miniprogram_npm这个文件夹删除后
+    -再次点击构建npm
+    3.在小程序入口文件中(app.js)，只需要调用一次promisifyAll()方法
+    即可实现异步API的Promise化：
+    import {promisifyAll} from 'miniprogram-api-promise'
+    const wxp = wx.p = {}
+    //promisify all wx`s api
+    promisifyAll(wx,wxp)
+    ================================================================================================================
+    四.调用Promise化之后的异步API：
+    //页面的.wxml结构
+    <van-button type="danger" bindtap="getInfo">vant按钮</van-button>
+    //在页面的.js文件中，定义对应的tap事件处理函数
+    async getInfo(){
+        const {data:res} = await wxp.request({
+            method:'GET',
+            url:'https://applet-base-api-t.itheima.net/api/get',
+            data:{name:'zs',age:20}
+        })
+    console.log(res)
+    }
+    ================================================================================================================
+ -->
+ <van-button type="danger" bind:tap="getInfo">vant按钮</van-button>

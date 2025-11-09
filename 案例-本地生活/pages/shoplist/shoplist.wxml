@@ -1,0 +1,18 @@
+<!--pages/shoplist/shoplist.wxml-->
+<!-- 创建外层大盒子 -->
+<view class="shop-item" wx:for="{{shopList}}" wx:key="id">
+<view class="thumb">
+<image src="{{item.images[0]}}" />
+</view>
+<view class="info">
+<text class="title">{{item.name}}</text>
+<text>{{tools.splitPhone(item.phone)}}</text>
+<text>{{item.address}}</text>
+<text>{{item.businessHours}}</text>
+</view>
+</view>
+
+
+<!-- wxs脚本 -->
+<wxs module="tools" src="/utils/tools.wxs">
+</wxs>

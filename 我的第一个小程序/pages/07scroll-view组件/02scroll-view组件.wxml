@@ -1,0 +1,13 @@
+<!--pages/02scroll-view组件/02scroll-view组件.wxml-->
+<!-- 
+一.注意在使用scroller-view这个容器的时候必须要给于滚动的方向
+例如：
+1.scroll-y : 必须给定一个固定的高度
+2.scroll-x : 必须给定一个固定的宽度
+====================================================================================
+ -->
+ <scroll-view class="container2" scroll-y>
+ <view>A</view>
+ <view>B</view>
+ <view>C</view>
+ </scroll-view>

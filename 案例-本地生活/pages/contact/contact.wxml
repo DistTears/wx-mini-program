@@ -1,0 +1,4 @@
+<!--pages/contact/contact.wxml-->
+<view class="color-item" wx:for="{{colorList}}" wx:key="index" style="background-color: rgb({{item}});">
+{{item}}
+</view>

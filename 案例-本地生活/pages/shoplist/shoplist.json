@@ -1,0 +1,7 @@
+{
+  "usingComponents": {},
+  "onReachBottomDistance": 10,
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle":"dark",
+  "backgroundColor": "#fff"
+}

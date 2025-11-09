@@ -1,0 +1,9 @@
+function toLower(str){
+    return str.toLowerCase()
+}
+
+// 导出
+module.exports = {
+    // 名字：值
+    toLower:toLower
+}

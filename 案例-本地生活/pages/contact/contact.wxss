@@ -1,0 +1,10 @@
+/* pages/contact/contact.wxss */
+.color-item{
+    border: 1rpx solid #efefef;
+    border-radius: 8rpx;
+    line-height: 300rpx;
+    margin: 15rpx;
+    text-align: center;
+    box-shadow: 1rpx 1rpx 6rpx #aaa;
+    text-shadow: 0rpx 0rpx 5rpx #fff;
+}

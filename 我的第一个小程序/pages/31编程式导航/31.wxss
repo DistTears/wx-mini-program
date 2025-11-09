@@ -1,0 +1,4 @@
+/* pages/31编程式导航/31.wxss */
+button{
+    margin-top: 20rpx;
+}

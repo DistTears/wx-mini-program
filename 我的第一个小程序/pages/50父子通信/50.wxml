@@ -1,0 +1,93 @@
+<!--pages/50父子通信/50.wxml-->
+<!-- 
+    一.父子组件之间通信的3种方式：
+    1.属性绑定：
+    用于父组件向子组件的指定属性设置数据，仅能设置JSON兼容的数据
+    2.事件绑定：
+    用于子组件向父组件传递数据，可以传递任意数据
+    3.获取组件实例：
+    (1).父组件还可以通过this.selectComponent()获取子组件实例对象
+    (2).这样就可以直接访问子组件的任意数据和方法
+    =============================================================================================
+    二.属性绑定：
+    1.属性绑定用于实现父向子传值，而且只能传递普通类型的数据，无法将方法传递给子组件，父组件的示例代码：
+    例如：
+    //父组件的data节点
+    data:{
+        count:0
+    }
+    //父组件的wxml结构
+    <my-test3 count="{{count}}"></my-test3>
+    <view>------</view>
+    <view>父组件中,count的值为:{{count}}</view>
+    2.子组件内部在properties节点中声明对应的属性并使用：
+    例如:
+    // 子组件的properties节点
+    properties:{
+        count:Number
+    }
+    // 子组建的wxml结构
+    <text>子组件中，count的值是:{{count}}</text>
+    =====================================================================================================
+    三.事件绑定：
+    事件绑定可以用于实现子向父传值，可以传递任何数据的类型，步骤如下：
+    1.在父组件的js中，定义一个函数，这个函数即将通过自定义事件的形式传递给子组件
+    例如：
+    // 在父组件中定义syncCount方法
+    //将来，这个方法会被传递给子组件，供子组件进行调用
+    syncCount(){
+        console.log('syncCount')
+    }
+    2.在父组件的wxml中，通过组定义事件的形式，将步骤1中定义的函数引用，传递给子组件
+    例如：
+    // 使用bind:自定义事件名称(推荐:结构清晰)
+    <my-test3 count="{{count}}" bind:sync="syncCount"></my-test3>
+    //或者bind后面直接写上自定义事件名称
+    <my-test3 count="{{count}}" bindsync="syncCount"></my-test3>
+    3.在子组件的js中，通过调用this.triggerEvent('自定义事件名称'，{/*参数对象*/}),将数据发送到父组件
+    例如：
+    //子组件的wxml结构
+    <text>子组件中，count的值是：{{count}}></text>
+    <button type="primary" bindtap="addCount">+1</button>
+    //子组件的js代码
+    methods:{
+        addCount(){
+            this.setData({
+                count:this.properties.count + 1
+            })
+            this.triggerEvent('sync',{value:this.properties.count})
+        }
+    }
+    4.在父组件的js中，通过e.detail获取到子组件传递过来的数据
+    syncCount(e){
+        this.setData({
+            count: e.detail.value
+        })
+    }
+    =====================================================================================================
+    四.获取组件实例：
+    1.可在父组件里调用this.selectComponent("id或class选择器")，获取子组件的实例对象，从而直接访问子组件的
+    任意数据和方法，调用时需要传入一个选择器，例如：this.selectComponent(".my-component")
+    例如：
+    //wxml结构
+    <my-test3 count="{{count}}" bind:sync="syncCount" class="customA" id="cA">
+    </my-test3>
+    <button bindtap="getChild">获取子组件实例</button>
+    
+    getChild(){//按钮的tap事件处理函数
+    //切记下面参数不能传递标签选择器，'my-test3'，不然返回的是null
+    const child = this.selectComponent('.customA')//也可以选择id选择器 #cA
+    child.setData({count:child.properties.count + 1})//调用子组件的setData方法
+    child.addCount()//调用子组件的addCount方法
+    }
+    =====================================================================================================
+
+ -->
+ <!-- 通过属性绑定父数据传子 -->
+ <my-test2 count="{{count}}" bind:sync="updateCount" class="child-component"></my-test2>
+<view>---------------------------</view>
+<!-- 通过事件绑定实现子组件向父组件传值 -->
+ <view>父组件中count的值是{{count}}</view>
+
+ <!-- 获取子组件实例对象按钮 -->
+ <button bind:tap="getChild">获取子组件实例对象</button>

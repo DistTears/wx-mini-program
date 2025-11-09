@@ -1,0 +1,47 @@
+/* pages/home/home.wxss */
+/* 轮番图样式 */
+swiper-item image{
+    width: 100%;
+    height: 100%;
+    
+}
+
+/* 九宫格样式 */
+.grid-list{
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 2rpx solid #efefef;
+    border-left: 2rpx solid #efefef;
+    margin-top: 10rpx;
+}
+
+.grid-item{
+    width: 33.33%;
+    height: 200rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20rpx 10rpx;
+    border-right: 2rpx solid #efefef;
+    border-bottom: 2rpx solid #efefef;
+}
+.grid-item image{
+    width: 60rpx;
+    height: 60rpx;
+}
+.grid-item text{
+    font-size: 24rpx;
+    margin-top: 20rpx;
+}
+
+/* 图片模块 */
+.img-box{
+    display: flex;
+    justify-content: space-around;
+    padding: 20rpx 10rpx;
+}
+.img-box image{
+    width: 45%;
+}

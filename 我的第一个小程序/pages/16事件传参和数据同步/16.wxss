@@ -1,0 +1,8 @@
+/* pages/16事件传参和数据同步/16.wxss */
+input{
+    border: 1px solid red;
+    width: 100px;
+    margin: auto;
+    margin-top: 10px;
+    border-radius: 2px;
+}

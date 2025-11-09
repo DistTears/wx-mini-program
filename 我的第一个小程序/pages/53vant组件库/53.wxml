@@ -1,0 +1,39 @@
+<!--pages/53vant组件库/53.wxml-->
+<!-- 
+    一.什么是Vant Weapp：
+    Vant Weapp 是有赞前端团队开源的一套小程序UI组件库，助力开发者快速搭建小程序应用，它所使用的是
+    MIT开源许可协议，对商业使用比较友好
+    =====================================================================================================
+    二.如何安装Vant组件库：
+    在小程序项目中，安装Vant组件库主要分为如下3步：
+    在根目录下右键，选择在外部终端程序中打开
+    1.通过npm安装
+    (1).npm init -y 初始化包管理器
+    (2).再调用npm i @vant/weapp@1.3.3 -S --production
+    2.构建npm包
+    (1)工具 -> 构建npm
+    (2).详情 -> 本地设置 -> 使用npm模块
+    3.修改app.json
+    (1).将app.json中的"style":"v2"去除，因为小程序的新版基础组件强行加上了许多样式，难以去除，不关闭将造成
+    部分组件样式混乱
+    ===========================================================================================================
+    三.使用Vant组件
+    1.安装Vant组件库之后，可以在app.json的usingComponents节点中引入需要的组件，即可在wxml中直接
+    使用组件：
+    例如：
+    //app.json
+    "usingComponents":{
+        "van-button":"@vant/weapp/button/index"
+    } 
+    //页面的.wxml结构
+    <van-button type="primary">按钮</van-button>
+    ====================================================================================================================
+
+
+ -->
+
+<van-button type="default">默认按钮</van-button>
+<van-button type="primary">主要按钮</van-button>
+<van-button type="info">信息按钮</van-button>
+<van-button type="warning">警告按钮</van-button>
+<van-button type="danger">危险按钮</van-button>

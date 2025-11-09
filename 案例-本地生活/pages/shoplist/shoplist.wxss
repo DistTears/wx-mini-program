@@ -1,0 +1,27 @@
+/* pages/shoplist/shoplist.wxss */
+/* 修改大盒子样式 */
+.shop-item{
+    display: flex;
+    border: 1rpx solid #fff;
+    border-radius: 8rpx;
+    box-shadow: 1rpx 1rpx 15rpx #ddd ;
+}
+/* 修改图片的样式 */
+.thumb image{
+    width:250rpx ;
+    height: 250rpx;
+    display: block;
+    margin-right: 15rpx;
+}
+
+/* 修改文本盒子样式 */
+.info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    font-size: 26rpx;
+}
+/* 标题样式 */
+.title{
+    font-weight: bold;
+}

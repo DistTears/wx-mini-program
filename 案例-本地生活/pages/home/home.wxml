@@ -1,0 +1,23 @@
+<!--pages/home/home.wxml-->
+<!-- 轮播图模块 -->
+<swiper indicator-dots="true" circular="true" autoplay="true" >
+    <!-- 数据项 -->
+<swiper-item wx:for="{{swiperList}}" wx:key="id">
+<image src="{{item.image}}"/>
+</swiper-item>
+</swiper>
+<!-- 九宫格模块 -->
+<view class="grid-list">
+<navigator  class="grid-item" wx:for="{{gridList}}" wx:key="id" url="/pages/shoplist/shoplist?id={{item.id}}&&title={{item.name}}">
+    <!-- 图片 -->
+    <image src="{{item.icon}}"/>
+    <!-- 文字 -->
+    <text>{{item.name}}</text>
+</navigator>
+</view>
+
+<!-- 图片模块 -->
+<view class="img-box">
+<image src="/images/link-01.png" mode="widthFix"/>
+<image src="/images/link-02.png" mode="widthFix"/>
+</view>

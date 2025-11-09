@@ -1,0 +1,29 @@
+<!--pages/54css定义vant主题样式/54.wxml-->
+<!-- 
+    一.本节知识点参考文档：
+    https://developer.mozilla.org/zh-CN/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties
+    ============================================================================================================
+    二.基本写法：
+    1.在app.wxss中，写入CSS变量，即可对全局生效：
+    例如：
+    // appx.wxss
+    page{
+        //定制警告按钮的背景颜色和边框颜色
+        --button-danger-background-color:#C00000;
+        --button-danger-border-color:#D60000;
+    }
+    2.为什么要在page里定义？
+    因为page是页面的根标签
+    3.为什么变量的名字叫这个？
+    官方给的
+    https://github.com/youzan/vant-weapp/blob/dev/packages/common/style/var.less
+    ============================================================================================================
+    三.在使用时要更改官方给的less格式：
+    1.官方给的：
+    @button-primary-background-color: @green;
+    2.要修改的：
+    --button-primary-background-color:green;
+    ============================================================================================================
+ -->
+<!-- 在app.wxss中我对该primary按钮进行了背景颜色的自定制，背景颜色不再是原来的绿色 -->
+ <van-button type="primary">主要按钮</van-button>

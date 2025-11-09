@@ -1,0 +1,10 @@
+/* components/test/test.wxss */
+.box{
+    line-height: 200rpx;
+    color:white;
+    font-size: 24rpx;
+    text-align: center;
+    box-shadow: 0rpx 0rpx 8rpx black;
+    width: 50%;
+    margin-bottom: 10rpx;
+}

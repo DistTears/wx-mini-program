@@ -1,0 +1,7 @@
+/* pages/34页面事件-上拉触底/34.wxss */
+.box{
+    height: 3000rpx;
+    width: 50%;
+    margin: auto;
+    background-color: lightBLUE;
+}

@@ -1,0 +1,12 @@
+// 处理手机号
+function splitPhone(str){
+   var arr =  str.split('')
+   arr.splice(3,0,'-')
+   arr.splice(8,0,'-')
+   return arr.join('')
+}
+
+
+module.exports = {
+    splitPhone:splitPhone
+}

@@ -1,0 +1,45 @@
+{
+  "pages": [
+      "pages/home/home",
+      "pages/message/message",
+      "pages/contact/contact",
+    "pages/index/index",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Weixin",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "usingComponents": {
+    "van-tabbar": "@vant/weapp/tabbar/index",
+    "van-tabbar-item": "@vant/weapp/tabbar-item/index",
+    "van-button": "@vant/weapp/button/index"
+  },
+  "tabBar": {
+      "custom": true,
+      "list": [
+          {
+              "pagePath": "pages/home/home",
+              "text": "首页",
+              "iconPath": "image/tabs/home.png",
+              "selectedIconPath": "image/tabs/home-active.png"
+          },
+          {
+            "pagePath": "pages/message/message",
+            "text": "消息",
+            "iconPath": "image/tabs/message.png",
+            "selectedIconPath": "image/tabs/message-active.png"
+        },
+        {
+            "pagePath": "pages/contact/contact",
+            "text": "首页",
+            "iconPath": "image/tabs/contact.png",
+            "selectedIconPath": "image/tabs/contact-active.png"
+        }
+      ]
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,25 @@
+<!--components/test/test.wxml-->
+ <!-- 展示一下count的值 -->
+ <view>{{count}}</view>
+ <!-- 创建按钮，并添加监听 -->
+ <button type="primary" bind:tap="addCount">+1</button>
+ <!-- 渲染max值 -->
+ <view>{{max}}</view>
+ <!-- 实现数据监听器的效果 -->
+ <view>n1:{{n1}} + n2:{{n2}} = sum:{{sum}}</view>
+ <button size="mini" bind:tap="addN1">n1 + 1</button>
+ <button size="mini" bind:tap="addN2">n2 + 1</button>
+
+ <!-- 单插槽效果 -->
+ <!-- <slot></slot> -->
+
+
+ <!-- 多插槽效果 -->
+ <slot name = "before"></slot>
+ <slot name = "after"></slot>
+
+ <!-- 父传过来的数据展示 -->
+ <view>子组件中的count的值是{{count}}</view>
+
+ <!-- behavior的使用 -->
+ <view>behavior中的数据是{{username}}</view>
