@@ -18,4 +18,8 @@ git commit -m "init project" ：提交
 git remote add origin https://gitee.com/clxcyy/WeChat-Mini-Program-Development.git ：添加远程仓库地址
 git push -u origin master：推送到远程仓库
 git push -f origin master：推送并覆盖到远程仓库
+git checkout -b 分支:创建额外的分支
+git checkout master:切换到主分支
+git merge tabbar : 将本地的分支合并到本地的master分支
+git branch -d tabber : 删除本地的tabbar分支
 ===============================================================================================================================
