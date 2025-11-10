@@ -25,6 +25,20 @@
       }
     }
 ],
+"subPackages": [
+  {
+    "root": "subpkg",
+    "pages": [
+      {
+        "path": "goods_detail/goods_detail",
+        "style": {
+          // "navigationBarTitleText": ""
+        }
+      }
+      
+    ]
+  }
+],
 	"globalStyle": {
 		"navigationBarTextStyle": "white",
 		"navigationBarTitleText": "优购平台",

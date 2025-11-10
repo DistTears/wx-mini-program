@@ -1,7 +1,35 @@
+// 导入$http顶级对象
+import {$http} from "@escook/request-miniprogram"
+// 配置新的网络请求
+uni.$http = $http
+// 配置请求根路径
+$http.baseUrl = 'https://api-hmugo-web.itheima.net'
+
+// 封装提示弹窗
+uni.$showMsg = function(title = '数据请求失败!',duration = 1500){
+  uni.showToast({
+     title,
+     duration,
+      icon:'none'
+   })
+}
 
 // #ifndef VUE3
 import Vue from 'vue'
 import App from './App'
+
+// 配置请求拦截器
+$http.beforeRequest = function(options){
+  // 显示loading效果
+  uni.showLoading({
+    title:'数据加载中'
+  })
+}
+// 配置响应拦截器
+$http.afterRequest = function(options){
+  // 隐藏loading效果
+  uni.hideLoading()
+}
 
 Vue.config.productionTip = false
 
