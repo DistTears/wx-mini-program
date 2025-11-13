@@ -1,5 +1,9 @@
 <template>
   <view>
+    <!-- 搜索模块 -->
+    <view class="search-box">
+      <my-search @click="gotoSearch"></my-search>
+    </view>
     <!-- 轮播图模块 -->
     <swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" :circular="true">
       <swiper-item  v-for="(item,i) in swiperList" :key="i">
@@ -22,14 +26,14 @@
         <!-- 图片 -->
         <view class="floor-img-box">
           <!-- 左图片 -->
-          <view class="left-img-box">
+          <navigator class="left-img-box" :url="item.product_list[0].url">
             <image :src="item.product_list[0].image_src" mode="widthFix" :style="{width:item.product_list[0].image_width + 'rpx'}"></image>
-          </view>
+          </navigator>
           <!-- 右图片 -->
           <view class="right-img-box">
-            <view class="right-img-item" v-for="(item2,i2) in item.product_list" :key="i2" >
+            <navigator class="right-img-item" v-for="(item2,i2) in item.product_list" :key="i2" :url="item2.url" >
               <image v-if="i2 !== 0" :src="item2.image_src" mode="widthFix" :style="{width:item2.image_width +'rpx'}"></image>
-            </view>
+            </navigator>
           </view>
         </view>
       </view>
@@ -113,12 +117,24 @@
         // 请求成功
         this.floorList = res.message
         console.log('楼层数据',res.message)
+      },
+      // 搜索跳转方法
+        gotoSearch(){
+        uni.navigateTo({
+          url:'/subpkg/search/search'
+        })
       }
     }
   }
 </script>
 
 <style lang="scss">
+  // 搜索吸顶样式
+  .search-box{
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
   // 轮番图样式
   swiper {
     height: 330rpx;

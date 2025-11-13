@@ -34,8 +34,25 @@
         "style": {
           // "navigationBarTitleText": ""
         }
+      },
+      {
+        "path": "search/search",
+        "style": {
+          // "navigationBarTitleText": ""
+        }
+      },
+      {
+        "path": "goods_list/goods_list",
+        "style": {
+          // 上拉触底距离
+          "onReachBottomDistance": 10,
+          // 开启下拉更新
+          "enablePullDownRefresh": true,
+          "backgroundColor": "#f8f8f8"
+          
+          // "navigationBarTitleText": ""
+        }
       }
-      
     ]
   }
 ],
