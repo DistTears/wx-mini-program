@@ -30,12 +30,6 @@
     "root": "subpkg",
     "pages": [
       {
-        "path": "goods_detail/goods_detail",
-        "style": {
-          // "navigationBarTitleText": ""
-        }
-      },
-      {
         "path": "search/search",
         "style": {
           // "navigationBarTitleText": ""
@@ -50,6 +44,12 @@
           "enablePullDownRefresh": true,
           "backgroundColor": "#f8f8f8"
           
+          // "navigationBarTitleText": ""
+        }
+      },
+      {
+        "path": "goods_detail/goods_detail",
+        "style": {
           // "navigationBarTitleText": ""
         }
       }
