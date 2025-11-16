@@ -52,3 +52,127 @@ res.message.goods_introduce = res.message.goods_introduce.replace(/<img /g, '<im
 2.采用字符串拼接的方法：
 例如:url = "'subpkg/list/list?query='+key"
 ==================================================================================================================================
+十.问题解决：在页面首次加载后侦听器不会被调用导致，购物车并不显示数字徽标的问题：
+1.原因：使用普通函数的形式定义的watch侦听器，在页面首次加载后不会被调用
+2.解决：可以以对象的形式来定义watch侦听器：
+watch: {
+   // 定义 total 侦听器，指向一个配置对象
+   total: {
+      // handler 属性用来定义侦听器的 function 处理函数
+      handler(newVal) {
+         const findResult = this.options.find(x => x.text === '购物车')
+         if (findResult) {
+            findResult.info = newVal
+         }
+      },
+      // immediate 属性用来声明此侦听器，是否在页面初次加载完毕后立即调用
+      immediate: true
+   }
+}
+==================================================================================================================================
+十一.在16.17两步中，state和store疯狂报错：
+1.原因：
+原来教的是Vue2，但是我项目用的是Vue2
+2.解决：如下
+p140问题初始化Vuex vue3版本 status无法读取问题
+因为vue3中与vue2中配置vuex的方法是不一样的，所以按照老师视频里的方法会报错
+文件配置
+store.js
+
+import {createStore} from 'vuex'
+import moduleCart from '@/store/cart.js'
+const store = createStore({
+modules: {
+// 挂载购物车的 vuex 模块，模块内成员的访问路径被调整为 m_cart，例如：
+// 购物车模块中 cart 数组的访问路径是 m_cart/cart
+'m_cart': moduleCart
+}
+})
+export default store
+
+配置文件
+main.js
+
+// #ifndef VUE3
+import Vue from 'vue'
+import App from './App'
+
+Vue.config.productionTip = false
+App.mpType = 'app'
+const app = new Vue({
+...App,
+})
+
+app.$mount()
+// #endif
+
+// #ifdef VUE3
+import {createSSRApp} from 'vue'
+import store from '@/store/store.js'
+import App from './App'
+export function createApp() {
+const app = createSSRApp(App)
+app.use(store)
+return {
+app
+}
+}
+// #endif
+==================================================================================================================================
+十二.对于uni-number-box数量盒子中的特性：
+1.该方法数量变化的事件是@change而不是@click
+2.该方属性会在数量变化时传递给change方法一个参数val，该val的值就是当前的数字的值
+==================================================================================================================================
+十三.关于使用uswiperAction生成的滑动模板无法滑动的原因：
+默认生成的:options已经失效，现在必须要使用:right-options才可以
+==================================================================================================================================
+十四.解决收货地址授权失败的问题:
+1.问题：如果在选择收货地址的时候，用户点击了取消授权，则需要进行特殊的处理，否则用户将无法再次选择收货地址
+2.解决：在chooseAddress方法后面添加用户没有授权的处理方法，
+如果err && err.errMsg === 'chooseAddress:fail auth deny'
+那么调用this.reAuth() 方法，向用户重新发起授权申请
+3.实现：reAuth方法
+// 调用此方法，重新发起收货地址的授权
+async reAuth() {
+  // 3.1 提示用户对地址进行授权
+  const [err2, confirmResult] = await uni.showModal({
+    content: '检测到您没打开地址权限，是否去设置打开？',
+    confirmText: "确认",
+    cancelText: "取消",
+  })
+
+  // 3.2 如果弹框异常，则直接退出
+  if (err2) return
+
+  // 3.3 如果用户点击了 “取消” 按钮，则提示用户 “您取消了地址授权！”
+  if (confirmResult.cancel) return uni.$showMsg('您取消了地址授权！')
+
+  // 3.4 如果用户点击了 “确认” 按钮，则调用 uni.openSetting() 方法进入授权页面，让用户重新进行授权
+  if (confirmResult.confirm) return uni.openSetting({
+    // 3.4.1 授权结束，需要对授权的结果做进一步判断
+    success: (settingResult) => {
+      // 3.4.2 地址授权的值等于 true，提示用户 “授权成功”
+      if (settingResult.authSetting['scope.address']) return uni.$showMsg('授权成功！请选择地址')
+      // 3.4.3 地址授权的值等于 false，提示用户 “您取消了地址授权”
+      if (!settingResult.authSetting['scope.address']) return uni.$showMsg('您取消了地址授权！')
+    }
+  })
+}
+==================================================================================================================================
+十五.解决 iPhone 真机上无法重新授权的问题：
+1.问题：在 iPhone 设备上，当用户取消授权之后，再次点击选择收货地址按钮的时候，无法弹出授权的提示框！
+2.原因：导致问题的原因 - 用户取消授权后，再次点击 “选择收货地址” 按钮的时候：
+在模拟器和安卓真机上，错误消息 err.errMsg 的值为 chooseAddress:fail auth deny
+在 iPhone 真机上，错误消息 err.errMsg 的值为 chooseAddress:fail authorize no response
+3.解决：修改 chooseAddress 方法中的代码，进一步完善用户没有授权时的 if 判断条件即可：
+例如：
+err && (err.errMsg === 'chooseAddress:fail auth deny' || err.errMsg === 'chooseAddress:fail authorize no response')
+==================================================================================================================================
+十六.在19的chooseAddress方法中，为什么   this.updateAddress(res)这句话一直报错 no function：
+1.原因：
+在 JavaScript 中，普通函数（如这里的 success 回调）内部的 this 指向的是调用该函数的上下文对象（而非组件实例），所以当你在 success 里使用 this.updateAddress 时，this 已经不是组件实例了，自然就找不到 updateAddress 方法，
+2.解决：
+将 success 回调函数改为箭头函数，利用箭头函数不绑定自身 this 的特性，使其继承外部作用域（组件实例）的 this。
+==================================================================================================================================
+
+

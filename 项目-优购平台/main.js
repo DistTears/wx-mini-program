@@ -17,6 +17,8 @@ uni.$showMsg = function(title = '数据请求失败!',duration = 1500){
 // #ifndef VUE3
 import Vue from 'vue'
 import App from './App'
+// 导入store实例
+// import store from "./store/store.js"
 
 // 配置请求拦截器
 $http.beforeRequest = function(options){
@@ -36,16 +38,20 @@ Vue.config.productionTip = false
 App.mpType = 'app'
 
 const app = new Vue({
-    ...App
+    ...App,
+    // 挂载store
+    store
 })
 app.$mount()
 // #endif
 
 // #ifdef VUE3
 import { createSSRApp } from 'vue'
+import store from '@/store/store.js'
 import App from './App.vue'
 export function createApp() {
   const app = createSSRApp(App)
+  app.use(store)
   return {
     app
   }
