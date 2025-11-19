@@ -1,7 +1,7 @@
 <template>
   <view>
     <!-- 商品项盒子 -->
-    <view class="goods-item" @click="checkedGoods">
+    <view class="goods-item" >
       <!-- 左侧区域盒子 -->
       <view class="goods-item-left">
         <!-- 单选框 -->
@@ -12,7 +12,7 @@
       <!-- 右侧区域盒子 -->
       <view class="goods-item-right">
         <!-- 标题 -->
-        <view class="goods-name">{{goods.goods_name}}</view>
+        <view class="goods-name" @click="checkedGoods">{{goods.goods_name}}</view>
         <!-- 其他元素 -->
         <view class="goods-info-box">
           <!-- 价格 -->

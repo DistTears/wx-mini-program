@@ -1,0 +1,29 @@
+一.在请求头上添加Token身份认证的字段：
+1.原因：
+只有在登录之后才允许调用支付相关的接口，所以必须为有权限的接口添加身份认证的请求头字段
+2.打开项目根目录下的 main.js，改造 $http.beforeRequest 请求拦截器中的代码：添加以下新的代码
+  // 判断请求的是否为有权限的 API 接口
+  if (options.url.indexOf('/my/') !== -1) {
+    // 为请求头添加身份认证字段
+    options.header = {
+      // 字段的值可以直接从 vuex 中进行获取
+      Authorization: store.state.m_user.token,
+    }
+  }
+==================================================================================================================================
+二.创建订单：
+1.在点击了结算按钮并通过所有的判断之后，调用支付方法payOrder
+2.实现payOrder方法：
+  (1).组织订单的对象orderInfo，包含： order_price:0.01,consignee_addr:this.addstr, goods:this.cart.filter(x => x.goods_state).map(x => ({ goods_id: x.goods_id, goods_number: x.goods_count, goods_price: x.goods_price }))
+  (2).发请求创建订单：post请求 位置/api/public/v1/my/orders/create
+  (3).得到服务器响应的订单编号orderNumber ，位置res.message.order_number
+==================================================================================================================================
+三.订单预支付：
+1.发起post请求，位置/api/public/v1/my/orders/req_unifiedorder，参数orderNumber 
+2.得到订单支持相关的必要参数payInfo ,位置：res2.message.pay
+==================================================================================================================================
+四.发起微信支付：
+1.uni.requestPayment() 发起微信支付，传入参数payInfo
+2.完成支持，查询支付结果：post请求，位置/api/public/v1/my/orders/chkOrder，参数：orderNumber
+3.最后给出支付完成和失败的提示
+==================================================================================================================================
